@@ -2,6 +2,7 @@ const Texto = document.getElementById("taskInput");
 const List = document.getElementById("taskList");
 const adicionar = document.getElementById("addTaskButton");
 const editar = document.getElementById("editTaskButton");
+const deletar = document.getElementById("deleteTaskButton");
 
 let tarefaEditada = null;
 
@@ -41,10 +42,19 @@ function editTask() {
   if (tarefaEditada) {
     Texto.value = tarefaEditada.textContent;
     adicionar.textContent = "Salvar";
+  return;
+  }
+}
+function deleteTask() {
+  const taskselected = List.querySelector("li.selected");
+
+  if (taskselected) {
+    List.removeChild(taskselected);
   } else {
-    alert("Selecione uma tarefa para editar.");
+    return;
   }
 }
 
 adicionar.addEventListener("click", addTask);
 editar.addEventListener("click", editTask);
+deletar.addEventListener("click", deleteTask); 
